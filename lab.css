@@ -1,0 +1,95 @@
+/* 試験ページの見た目（外のフォント・画像は読まない） */
+:root {
+  --pink: #e8488a;
+  --ink: #2a1a33;
+  --muted: #6b5a73;
+  --line: #e6dbe9;
+  --ok: #1f8a4c;
+  --check: #b26a00;
+  --ng: #c62828;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  color: var(--ink);
+  background: #fbf7fc;
+  line-height: 1.6;
+  font-size: 16px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.banner {
+  background: #2a1a33;
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.banner strong { color: #ffd34d; font-size: 15px; }
+main, .foot { max-width: 760px; margin: 0 auto; padding: 12px 14px; }
+h1 { font-size: 22px; margin: 8px 0 4px; }
+h2 { font-size: 18px; margin: 22px 0 8px; border-left: 5px solid var(--pink); padding-left: 8px; }
+.lead { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 10px 0; }
+.crash { background: #fff0f0; border: 2px solid var(--ng); color: var(--ng); border-radius: 10px; padding: 10px; font-weight: 700; }
+button, .btn {
+  font: inherit;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  min-height: 46px;
+  background: var(--pink);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button.sub, .btn.sub { background: #fff; color: var(--pink); border: 2px solid var(--pink); }
+button.small { padding: 6px 10px; min-height: 36px; font-size: 14px; }
+button:disabled { opacity: 0.45; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.big { width: 100%; font-size: 18px; min-height: 56px; }
+.status { font-size: 15px; margin-top: 8px; min-height: 1.6em; color: var(--muted); word-break: break-all; }
+.status.running { color: var(--ink); font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+.cap td:last-child { font-weight: 700; }
+.badge { display: inline-block; border-radius: 999px; padding: 1px 10px; font-weight: 800; font-size: 14px; color: #fff; }
+.badge.ok { background: var(--ok); }
+.badge.check { background: var(--check); }
+.badge.ng { background: var(--ng); }
+.badge.wait { background: #b9adbf; }
+.result-test { font-weight: 700; }
+.result-note { font-size: 13px; color: var(--muted); }
+.cell-nums { font-size: 13px; color: var(--muted); margin: 2px 0 4px; }
+details { margin-top: 4px; }
+details summary { cursor: pointer; color: var(--pink); font-size: 14px; }
+.checks { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+.checks li { margin: 2px 0; }
+.checks .v-ok { color: var(--ok); font-weight: 700; }
+.checks .v-check { color: var(--check); font-weight: 700; }
+.checks .v-ng { color: var(--ng); font-weight: 700; }
+.preview { width: 100%; max-height: 60vh; background: #000; border-radius: 10px; }
+.preview-label { font-size: 14px; font-weight: 700; margin: 4px 0; }
+textarea.copy { width: 100%; min-height: 160px; font-size: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.hint { font-size: 14px; color: var(--muted); margin: 6px 0; }
+.single { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.single .item { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.single .item span { flex: 1 1 180px; font-size: 15px; }
+.foot { font-size: 13px; color: var(--muted); }
+.foot a { color: var(--pink); }
+code { background: #f1e8f3; padding: 0 4px; border-radius: 4px; }
+@media (max-width: 380px) {
+  body { font-size: 15px; }
+  th, td { padding: 5px 2px; }
+  button { padding: 10px 12px; }
+}
+/* 狭い画面で横にはみ出さない（ブラウザ名などの長い文字・ファイル選び） */
+.cap td { word-break: break-all; }
+input[type="file"] { max-width: 100%; font-size: 15px; margin: 4px 0; }
+main, .foot, .card { overflow-wrap: anywhere; }

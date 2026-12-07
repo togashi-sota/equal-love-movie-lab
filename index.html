@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- 試験専用のページ。外への通信をページ自身が断る（このページのファイルと、端末の中で作ったデータ〈blob: data:〉だけ）。
+       connect-src に 'self' を入れない＝同じドメインのほかのページ（アプリ）のデータも fetch できない。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src blob: data:; worker-src blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'none'">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>動画書き出しの試験ページ（試験用）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="banner" role="note">
+    <strong>試験専用のページです</strong>
+    <span>動画の書き出し方を2つ比べるためのページです。アプリ（＝LOVEイントロクイズ）とは別のページで、アプリの履歴・写真などのデータは読みません。どこへも通信しません。</span>
+  </header>
+  <main id="app">
+    <h1>動画書き出しの試験</h1>
+    <p class="lead">「今の方式」と「Mediabunny（研究中）」で、同じ素材から動画を作り、できた動画を読み直して自動で確かめます。</p>
+    <div id="crash-note" class="crash" hidden></div>
+    <noscript><p>この試験のページは JavaScript が必要です。</p></noscript>
+  </main>
+  <footer class="foot">
+    <h2>このページについて</h2>
+    <ul>
+      <li>試験用のページです（ふつうに使う機能ではありません）。検索には出さない設定です。</li>
+      <li>作る動画の素材は、このページの中で作る合成の絵と「ピッ」という音、または自分で選んだ写真・動画だけです。選んだ写真・動画はこのページの中で使うだけで、保存も送信もしません。</li>
+      <li>この端末に残すのは、試験の結果の控え（名前が <code>movieLabMb.</code> で始まるもの）と、書き出しの途中の作業用ファイルだけです。［作業用ファイルを消す］で消せます。</li>
+      <li>同じドメイン（github.io の同じ場所）にあるため、保存の箱（localStorage など）の入れ物そのものはアプリと同じです。このページは自分の名前の物だけを使い、アプリの物は読み書きしません。</li>
+    </ul>
+    <h2>使っている部品のライセンス</h2>
+    <ul>
+      <li>Mediabunny 1.66.5（MPL-2.0）：<a href="vendor/mediabunny-1.66.5/LICENSE">LICENSE</a>。改変していません（使う所だけを esbuild でまとめたもの）。元のソースコード：npm の mediabunny 1.66.5、または github.com/Vanilagy/mediabunny（v1.66.5）。</li>
+      <li>mp4-muxer 5.2.2（MIT）：<a href="vendor/mp4-muxer-5.2.2/LICENSE">LICENSE</a>。改変していません。</li>
+      <li>一覧：<a href="THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></li>
+    </ul>
+  </footer>
+  <script type="module" src="js/labPage.js"></script>
+</body>
+</html>
